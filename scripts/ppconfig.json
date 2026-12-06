@@ -11,7 +11,7 @@
   "injectJq": true,
   "tauriApi": false,
   "devbug": false,
-  "version": "0.0.4",
+  "version": "0.0.6",
   "preview": "Android",
   "platform": ["1-1", "2-2"],
   "width": 412,
@@ -159,7 +159,7 @@
   "ios": {
     "name": "bdfddbceefdbcaf",
     "showName": "微博",
-    "version": "0.0.4",
+    "version": "0.0.6",
     "webUrl": "https://m.weibo.cn",
     "id": "com.custom.weibo.lite.ios",
     "icon": "./app-icon.png",
@@ -172,7 +172,7 @@
   "android": {
     "name": "bdfddbceefdbcaf",
     "showName": "微博",
-    "version": "0.0.4",
+    "version": "0.0.6",
     "webUrl": "https://m.weibo.cn",
     "id": "com.custom.weibo.lite.android",
     "icon": "./app-icon.png",
@@ -190,7 +190,7 @@
   "desktop": {
     "name": "bdfddbceefdbcaf",
     "showName": "微博",
-    "version": "0.0.4",
+    "version": "0.0.6",
     "id": "com.custom.weibo.lite.desktop",
     "desc": "Package for personal use only, please do not use for commercial purposes",
     "webUrl": "https://m.weibo.cn",
