@@ -96,7 +96,10 @@ document.addEventListener('click', hookClick, { capture: true });
 
   injectStyle();
   purgeAds();
-  setInterval(purgeAds, 600);
+      document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) purgeAds();
+        });
+    setInterval(purgeAds, 150);
   window.addEventListener('DOMContentLoaded', () => {
     purgeAds();
     if (document.body) {
