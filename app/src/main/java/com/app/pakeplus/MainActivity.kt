@@ -1045,6 +1045,10 @@ class MainActivity : AppCompatActivity() {
             """.trimIndent()
 
             view?.evaluateJavascript(blobInterceptor, null)
+
+            // 补全页面加载完成后的 custom.js 注入，防止 onPageStarted 注入的样式/DOM 在页面重建时被清空
+            val injectJs = assets.open("custom.js").bufferedReader().use { it.readText() }
+            view?.evaluateJavascript(injectJs, null)
         }
 
         override fun onPageStarted(view: WebView?, url: String?, favicon: Bitmap?) {
