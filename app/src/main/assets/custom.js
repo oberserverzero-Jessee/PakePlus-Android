@@ -96,14 +96,28 @@ document.addEventListener('click', hookClick, { capture: true });
 
   injectStyle();
   purgeAds();
-      document.addEventListener('visibilitychange', () => {
+
+  if (!window.__adPurgeInitialized) {
+    window.__adPurgeInitialized = true;
+
+    document.addEventListener('visibilitychange', () => {
       if (!document.hidden) purgeAds();
-        });
-    setInterval(purgeAds, 150);
-  window.addEventListener('DOMContentLoaded', () => {
-    purgeAds();
-    if (document.body) {
-      new MutationObserver(purgeAds).observe(document.body, { childList: true, subtree: true });
+    });
+
+    setInterval(purgeAds, 600);
+
+    const startObserver = () => {
+      purgeAds();
+      if (document.body && !window.__adObserverStarted) {
+        window.__adObserverStarted = true;
+        new MutationObserver(purgeAds).observe(document.body, { childList: true, subtree: true });
+      }
+    };
+
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', startObserver);
+    } else {
+      startObserver();
     }
-  });
+  }
 })();
